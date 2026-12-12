@@ -11,7 +11,14 @@ export function filterTempRows(
   ) {
     return tempRows;
   }
+
+  const startDate = new Date(filter.startDate);
+  startDate.setHours(0, 0, 0, 0);
+
+  const endDate = new Date(filter.endDate);
+  endDate.setHours(23, 59, 59, 999);
+
   return tempRows
-    .filter((temp) => temp.date >= filter.startDate)
-    .filter((temp) => temp.date <= filter.endDate);
+    .filter((temp) => temp.date >= startDate)
+    .filter((temp) => temp.date <= endDate);
 }
